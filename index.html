@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Melanie Hudson (MelVee X) — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --accent: #9a3412;
+      --accent-soft: #ffedd5;
+      --border: #e7e5e4;
+      --max-w: 1080px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: opacity 0.2s ease;
+    }
+    a:hover { opacity: 0.75; text-decoration: underline; }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 248, 245, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 1.5rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand:hover { text-decoration: none; opacity: 0.8; }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    nav a:hover { color: var(--accent); text-decoration: none; }
+
+    /* Layout Helpers */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-label {
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .section-title {
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      line-height: 1.1;
+      margin-bottom: 2rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 6.5rem 0 5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-eyebrow {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .hero-eyebrow span.dot {
+      color: var(--accent);
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 7vw, 5.2rem);
+      line-height: 1.02;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 680px;
+      margin-bottom: 2.25rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.6rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); opacity: 1; }
+
+    .btn-primary {
+      background: var(--text);
+      color: var(--bg);
+    }
+    .btn-primary:hover { background: var(--accent); }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface);
+    }
+    .btn-secondary:hover { border-color: var(--text); }
+
+    /* Statement */
+    .statement-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .statement-body p {
+      font-size: 1.15rem;
+      color: var(--text);
+      margin-bottom: 1.25rem;
+    }
+    .statement-body p:last-child { color: var(--muted); font-size: 1.05rem; }
+
+    /* Case Studies */
+    .case-study-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .project-card:hover {
+      border-color: #d6d3d1;
+      box-shadow: 0 10px 30px rgba(28, 25, 23, 0.04);
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      margin-bottom: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-num {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .project-card h3 {
+      font-size: 1.9rem;
+      line-height: 1.15;
+      margin-top: 0.2rem;
+    }
+
+    .project-meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .project-details {
+      list-style: none;
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .project-details li {
+      font-size: 0.98rem;
+      color: #292524;
+    }
+
+    .project-details strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Competencies Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .skill-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+      color: var(--accent);
+    }
+
+    .skill-card p {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    /* Two-column Recognition & Credentials */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 3rem;
+    }
+
+    .info-block h3 {
+      font-size: 1.65rem;
+      margin-bottom: 1rem;
+    }
+
+    .clean-list {
+      list-style: none;
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .clean-list li {
+      padding-left: 1rem;
+      border-left: 2px solid var(--border);
+      font-size: 0.96rem;
+    }
+
+    .clean-list li strong {
+      display: block;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .press-links li {
+      border-left-color: var(--accent);
+    }
+
+    /* Footer / Contact */
+    footer {
+      padding: 4.5rem 0;
+      background: #1c1917;
+      color: #faf8f5;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    footer h2 {
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      margin-bottom: 0.75rem;
+    }
+
+    footer p {
+      color: #a8a29e;
+      max-width: 480px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.98rem;
+    }
+
+    .contact-links a {
+      color: #fed7aa;
+    }
+
+    .copyright {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #292524;
+      font-size: 0.85rem;
+      color: #a8a29e;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .statement-grid { grid-template-columns: 1fr; gap: 1rem; }
+      section { padding: 3.5rem 0; }
+      .hero { padding: 4.5rem 0 3.5rem; }
+      .project-card { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-inner">
+      <a href="#top" class="brand">MelVee X</a>
+      <nav aria-label="Primary Navigation">
+        <ul>
+          <li><a href="#statement">Statement</a></li>
+          <li><a href="#work">Case Studies</a></li>
+          <li><a href="#capabilities">Capabilities</a></li>
+          <li><a href="#recognition">Press</a></li>
+          <li><a href="#education">Credentials</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <div class="container">
+      <section class="hero">
+        <div class="hero-eyebrow">
+          <span>Multidisciplinary Creative Professional</span>
+          <span class="dot">•</span>
+          <span>UX Strategist</span>
+          <span class="dot">•</span>
+          <span>Artist &amp; Educator</span>
+          <span class="dot">•</span>
+          <span>Calgary, AB</span>
+        </div>
+        <h1>Melanie Hudson<br /><em>(MelVee X)</em></h1>
+        <p class="hero-subtitle">
+          16 years of experience across public service, arts leadership, and digital product design—amplifying equity-deserving communities through intentional storytelling and human-centered design.
+        </p>
+        <div class="hero-actions">
+          <a href="#work" class="btn btn-primary">Explore Case Studies</a>
+          <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+        </div>
+      </section>
+
+      <!-- Artist & Practitioner Statement -->
+      <section id="statement">
+        <div class="statement-grid">
+          <div>
+            <span class="section-label">About</span>
+            <h2 class="section-title" style="margin-bottom:0;">Artist &amp; Practitioner Statement</h2>
+          </div>
+          <div class="statement-body">
+            <p>
+              I am a community-engaged artist, UX strategist, and educator with 16 years of experience across public service, arts leadership, and digital product design.
+            </p>
+            <p>
+              Whether designing inclusive digital platforms, facilitating trauma-informed workshops, or curating multidisciplinary exhibitions, my work centers on amplifying the voices and lived experiences of equity-deserving and historically marginalized communities through intentional storytelling and human-centered design.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Case Studies & Projects -->
+      <section id="work">
+        <span class="section-label">Selected Work</span>
+        <h2 class="section-title">Featured Case Studies &amp; Projects</h2>
+
+        <div class="case-study-list">
+          <article class="project-card">
+            <div class="project-header">
+              <div>
+                <span class="project-num">Case Study 01</span>
+                <h3>Cultivate — Inclusive Metaverse Platform for Artists</h3>
+              </div>
+              <div class="project-meta">UX Strategist &amp; QA · Red Iron Labs (2022–2024)</div>
+            </div>
+            <ul class="project-details">
+              <li><strong>Challenge:</strong> Ensure a newly developed virtual reality/metaverse platform for artists was accessible, intuitive, and genuinely reflective of diverse local creators.</li>
+              <li><strong>Approach:</strong> Designed user engagement initiatives to capture qualitative feedback and authored a community development plan integrating local artists directly into the design lifecycle in alignment with Red Iron Labs' DEI framework.</li>
+              <li><strong>Impact:</strong> Embedded inclusive UI/UX principles into product iterations while maintaining strict client and patron confidentiality across QA and project management workflows.</li>
+            </ul>
+          </article>
+
+          <article class="project-card">
+            <div class="project-header">
+              <div>
+                <span class="project-num">Case Study 02</span>
+                <h3>When The Rainbow Is Enuf — Photography Exhibition</h3>
+              </div>
+              <div class="project-meta">Visual Artist · Arts Commons / Werklund Centre (2019–2021)</div>
+            </div>
+            <ul class="project-details">
+              <li><strong>Overview:</strong> A visual storytelling exhibition (RBC Emerging Visual Artist Program, Window Galleries) illuminating the intersections of mental health, identity, and lived experiences within BIPOC and 2SLGBTQIA+ communities.</li>
+              <li><strong>Extension:</strong> Translated exhibition themes into community dialogue by facilitating the workshop "When the Rainbow is Enuf: Racialized Realities in the 2SLGBTQIA+ Community" at the Calgary Queer Arts Society’s Ally Toolkit Conference.</li>
+            </ul>
+          </article>
+
+          <article class="project-card">
+            <div class="project-header">
+              <div>
+                <span class="project-num">Case Study 03</span>
+                <h3>Enum Food — Mobile App MVP &amp; Brand Identity</h3>
+              </div>
+              <div class="project-meta">Graphic Designer &amp; UI/UX Coordinator · Enum Food (2020–2021)</div>
+            </div>
+            <ul class="project-details">
+              <li><strong>Challenge:</strong> Build a cohesive visual identity and user-friendly interface for a food-tech startup’s Minimum Viable Product (MVP).</li>
+              <li><strong>Approach:</strong> Created wireframes, layouts, typography systems, and color palettes in close collaboration with front-end and back-end developers.</li>
+              <li><strong>Impact:</strong> Successfully launched the Enum Food mobile application on Google Play Services.</li>
+            </ul>
+          </article>
+
+          <article class="project-card">
+            <div class="project-header">
+              <div>
+                <span class="project-num">Case Study 04</span>
+                <h3>System-Wide Public Library Programming</h3>
+              </div>
+              <div class="project-meta">Library Experience Facilitator · Calgary Public Library (2014–2020)</div>
+            </div>
+            <ul class="project-details">
+              <li><strong>Pop-Up Play:</strong> Conceptualized and launched a spontaneous, play-based early literacy and engagement program adopted across all library branches, reaching 500,000+ Calgarians annually.</li>
+              <li><strong>Tech Mentors:</strong> Developed a system-wide digital literacy initiative pairing thousands of patrons with expert volunteers for weekly technical support and problem-solving.</li>
+            </ul>
+          </article>
+
+          <article class="project-card">
+            <div class="project-header">
+              <div>
+                <span class="project-num">Case Study 05</span>
+                <h3>Community Arts Curation &amp; Initiatives (MVX Studios)</h3>
+              </div>
+              <div class="project-meta">Founder, Artistic Director &amp; Curator (2016–Present)</div>
+            </div>
+            <ul class="project-details">
+              <li><strong>Speak Up YYC (2025–Present):</strong> Founded a literary community and open mic series dedicated to unapologetic storytelling and uplifting marginalized voices.</li>
+              <li><strong>We Gon Be Alright (2019, 2020):</strong> Curated, emceed, and performed in a Black History Month Resistance Cabaret at Arts Commons centering Black women and Black gender non-conforming artists.</li>
+              <li><strong>Black Kid Joy (2020):</strong> Directed and founded a no-cost, two-week virtual summer arts program empowering Black youth.</li>
+              <li><strong>Living in Our Skin (Trico Changemakers Studio Residency):</strong> Developed a mental health and creative expression initiative for racialized communities, alongside distributing accessible "creativity kits."</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- Core Competencies & Capabilities -->
+      <section id="capabilities">
+        <span class="section-label">Expertise</span>
+        <h2 class="section-title">Core Competencies &amp; Capabilities</h2>
+
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3>UX &amp; Digital Design</h3>
+            <p>Inclusive UI/UX Design, User Research &amp; Feedback Loops, MVP Prototyping, Wireframing, QA Testing, Typography &amp; Brand Systems.</p>
+          </div>
+          <div class="skill-card">
+            <h3>Arts &amp; Storytelling</h3>
+            <p>Visual Photography, Spoken Word Performance, Exhibition Curation, Film/Video Production (Who Will Hear My Sigh?), Grant Writing.</p>
+          </div>
+          <div class="skill-card">
+            <h3>Facilitation &amp; Education</h3>
+            <p>Trauma-Informed Education, Anti-Racism (AROC) Training, Curriculum &amp; Program Development, Youth &amp; Adult Workshops, Public Speaking.</p>
+          </div>
+          <div class="skill-card">
+            <h3>Data &amp; Leadership</h3>
+            <p>Data Analytics (Python, R, Tableau Public/Prep, SQL/Excel, Statistical Analysis), Non-Profit Governance &amp; Treasury, Social Media Strategy.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Selected Exhibitions, Residencies & Press -->
+      <section id="recognition">
+        <span class="section-label">Recognition</span>
+        <h2 class="section-title">Selected Exhibitions, Residencies &amp; Press</h2>
+
+        <div class="two-col">
+          <div class="info-block">
+            <h3>Residencies &amp; Exhibitions</h3>
+            <ul class="clean-list">
+              <li>
+                <strong>Artist as Changemaker Fellow</strong>
+                Trico Changemakers Studio (2021–2024)
+              </li>
+              <li>
+                <strong>RBC Emerging Visual Artist</strong>
+                Arts Commons (2019–2020)
+              </li>
+              <li>
+                <strong>Artist in Residence &amp; Uproot Residency</strong>
+                CommunityWise Resource Centre (2019) · Studio C (2018)
+              </li>
+              <li>
+                <strong>The Artist’s Lens 2025: Identity</strong>
+                Alberta Society of Artists (2025)
+              </li>
+              <li>
+                <strong>IDIOM &amp; De Mule Uh' De World</strong>
+                Manyeyescity (2022) · CommunityWise (2018)
+              </li>
+            </ul>
+          </div>
+
+          <div class="info-block">
+            <h3>Selected Media &amp; Features</h3>
+            <ul class="clean-list press-links">
+              <li>
+                <a href="https://tricochangemakersstudio.ca/stories/artist-as-changemaker-melveex" target="_blank" rel="noopener noreferrer">
+                  Artist as Changemaker: MelVee X — Trico Changemakers Studio
+                </a>
+              </li>
+              <li>
+                <a href="https://calgaryartsdevelopment.com/living-a-creative-life/stories/melvee-x/" target="_blank" rel="noopener noreferrer">
+                  The Storytelling Podcast: MelVee X — Calgary Arts Development
+                </a>
+              </li>
+              <li>
+                <a href="https://www.thestar.com/calgary/2018/09/08/local-artists-multimedia-project-highlights-the-experiences-of-black-women-in-calgary.html?fbclid=IwAR2Wy4nSzE2wXmouAmmoU4nMSbGhk23XTT6etXDvqf7Dstnn90XwV-qzoWc" target="_blank" rel="noopener noreferrer">
+                  Local Artist’s Multimedia Project Highlights the Experiences of Black Women in Calgary — The Star Calgary
+                </a>
+              </li>
+              <li>
+                <a href="https://vimeo.com/184773245" target="_blank" rel="noopener noreferrer">
+                  Who Will Hear My Sigh? — Short Film on Vimeo
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Education & Leadership Credentials -->
+      <section id="education" style="border-bottom: none;">
+        <span class="section-label">Background</span>
+        <h2 class="section-title">Education &amp; Leadership Credentials</h2>
+
+        <div class="two-col">
+          <div class="info-block">
+            <ul class="clean-list">
+              <li>
+                <strong>Data Analytics</strong>
+                Black Women in Data Analytics — Foundations &amp; Advanced Cohorts (Skills for Change, 2026)
+              </li>
+              <li>
+                <strong>Degree</strong>
+                BSc (Hons) in Anthropology, First Class Distinction — University of Calgary
+              </li>
+            </ul>
+          </div>
+          <div class="info-block">
+            <ul class="clean-list">
+              <li>
+                <strong>Arts Leadership</strong>
+                Sync Leadership Intensive (2024) · Rozsa Executive Arts Leadership Program (2022) · Rozsa Arts Management Program (Haskayne School of Business, 2021)
+              </li>
+              <li>
+                <strong>Board Governance</strong>
+                Treasurer &amp; Secretary, Mountain Standard Time Performative Art (2023–2025) · Board Member, The Colour Factor (2021–2022)
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Contact / Footer -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <h2>Let’s create something intentional.</h2>
+          <p>Available for UX strategy, community-engaged arts curation, facilitation, and speaking engagements in Calgary and beyond.</p>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:melanievhudson@gmail.com">melanievhudson@gmail.com</a>
+          <a href="tel:4033990421">403-399-0421</a>
+          <a href="http://www.mvxstudios.com/" target="_blank" rel="noopener noreferrer">www.mvxstudios.com</a>
+        </div>
+      </div>
+      <div class="copyright">
+        <span>© 2026 Melanie Hudson (MelVee X). All rights reserved.</span>
+        <span>Calgary, AB</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
